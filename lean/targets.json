@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-030749-6BEB-SunDistinctPrimeFactorThirdOrderConstantIsNonzero",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Set $z=-e^{2\\pi i/3}=(1-i\\sqrt{3})/2$. For real $x\\ge 2$ put\n$$\nV_3(x)=\\sum_{\\substack{n\\in\\mathbb Z_{>0}\\\\ n\\le x}}\\frac{z^{\\omega(n)}}{n},\n\\qquad\n\\mathcal F(z)=\\frac{1}{\\Gamma(1+z)}\n\\prod_{p\\ \\mathrm{prime}}\\left(1+\\frac{z}{p-1}\\right)\\left(1-\\frac1p\\right)^z.\n$$\nThe constant term in the first line of Sun’s equation (1.16) is\n$$\nc_3=\\lim_{x\\to+\\infty}\\left(V_3(x)-\\mathcal F(z)(\\log x)^z\\right).\n$$\nIs $c_3\\ne 0$?",
+          "title": "Is Sun’s constant for the third-order distinct prime factor sum nonzero?",
+          "value": "The question asks whether subtracting the leading term in the weighted sum determined by distinct prime factors leaves a nonzero limiting constant."
+        },
+        "zh": {
+          "statement": "令 $z=-e^{2\\pi i/3}=(1-i\\sqrt{3})/2$。对实数 $x\\ge 2$，定义\n$$\nV_3(x)=\\sum_{\\substack{n\\in\\mathbb Z_{>0}\\\\ n\\le x}}\\frac{z^{\\omega(n)}}{n},\n\\qquad\n\\mathcal F(z)=\\frac{1}{\\Gamma(1+z)}\n\\prod_{p\\ \\mathrm{prime}}\\left(1+\\frac{z}{p-1}\\right)\\left(1-\\frac1p\\right)^z.\n$$\n孙智伟式（1.16）第一行的常数项为\n$$\nc_3=\\lim_{x\\to+\\infty}\\left(V_3(x)-\\mathcal F(z)(\\log x)^z\\right).\n$$\n是否有 $c_3\\ne 0$？",
+          "title": "孙智伟三阶不同素因子加权和的常数项是否非零",
+          "value": "本题问按不同素因子个数加权的三阶和式减去主项后，剩余项是否趋于非零常数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Remark One dot Three on page six of the thirteenth arXiv version, first sentence. The constant is specified by the first line of Equation One dot Sixteen on page five.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun supplied the asymptotic expansion and tentatively proposed nonvanishing of its lowercase third-order constant. D. Broadhurst evaluated the modulus of the leading coefficient of the fourth-order sum that counts prime factors with multiplicity.",
+        "revision": "c03ded69ece80c711334fbe3cf00929d73feec6d",
+        "sha256": "dc0b1643d9c12419d05b0dd0d424f5e3f5eb59bf78a91c95da6f087a2429f601"
+      },
+      "state": "preparing",
+      "target_digest": "6f1c050fddc6724e97c419b5d64d309c77aca98fb418f036b070635ca3899aa1"
+    }
+  }
 }
