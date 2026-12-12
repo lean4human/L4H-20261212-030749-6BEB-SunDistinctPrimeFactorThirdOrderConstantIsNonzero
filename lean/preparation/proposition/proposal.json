@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Set $z=-e^{2\\pi i/3}=(1-i\\sqrt{3})/2$. For real $x\\ge 2$ put",
+      "id": "order-three-weight",
+      "lean_fragment": "let z : ℂ := -Complex.exp (Complex.ofReal (2 * Real.pi / 3) * Complex.I)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "V_3(x)=\\sum_{\\substack{n\\in\\mathbb Z_{>0}\\\\ n\\le x}}\\frac{z^{\\omega(n)}}{n},",
+      "id": "distinct-prime-sum",
+      "lean_fragment": "(∑ n ∈ Finset.Icc 1 (Nat.floor x), z ^ n.primeFactors.card / (n : ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal F(z)=\\frac{1}{\\Gamma(1+z)}\n\\prod_{p\\ \\mathrm{prime}}\\left(1+\\frac{z}{p-1}\\right)\\left(1-\\frac1p\\right)^z.",
+      "id": "euler-coefficient",
+      "lean_fragment": "let coefficient : ℂ :=\n    (∏' p : {p : ℕ // Nat.Prime p},\n      let q : ℂ := (p.val : ℂ)\n      (1 + z / (q - 1)) * Complex.cpow (1 - 1 / q) z) / Complex.Gamma (1 + z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the natural logarithm and interpret each positive real base $a$ raised to a complex power as $a^z=\\exp(z\\log a)$.",
+      "id": "positive-base-powers",
+      "lean_fragment": "let remainder (x : ℝ) : ℂ :=\n    (∑ n ∈ Finset.Icc 1 (Nat.floor x), z ^ n.primeFactors.card / (n : ℂ)) -\n      coefficient * Complex.cpow (Complex.ofReal (Real.log x)) z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The constant term in the first line of Sun’s equation (1.16) is\n$$\nc_3=\\lim_{x\\to+\\infty}\\left(V_3(x)-\\mathcal F(z)(\\log x)^z\\right).\n$$",
+      "id": "lowercase-constant-limit",
+      "lean_fragment": "∃ c3 : ℂ, Filter.Tendsto remainder Filter.atTop (nhds c3) ∧ c3 ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The constant term in the first line of Sun’s equation (1.16) is\n$$\nc_3=\\lim_{x\\to+\\infty}\\left(V_3(x)-\\mathcal F(z)(\\log x)^z\\right).\n$$\nIs $c_3\\ne 0$?",
+      "id": "nonzero-claim",
+      "lean_fragment": "∃ c3 : ℂ, Filter.Tendsto remainder Filter.atTop (nhds c3) ∧ c3 ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c03ded69ece80c711334fbe3cf00929d73feec6d",
+  "reading": {
+    "en": {
+      "contribution": "The formalization defines the weight, the truncated sum and the Euler-product coefficient. It asks for a nonzero complex limit of the remainder as the real cutoff tends to positive infinity.",
+      "credit": "Zhi-Wei Sun proved the asymptotic expansion and tentatively proposed nonvanishing of its lowercase third-order constant. D. Broadhurst evaluated the magnitude of the leading coefficient for the fourth-order sum weighted by prime factors counted with multiplicity.",
+      "motivation": "The third-order sum weighted by distinct prime divisors has a complex logarithmic leading term. Sun asked whether the remainder retains a nonzero constant after that leading term is removed.",
+      "statement": "Set $z=-e^{2\\pi i/3}=(1-i\\sqrt{3})/2$. For real $x\\ge 2$ put\n$$\nV_3(x)=\\sum_{\\substack{n\\in\\mathbb Z_{>0}\\\\ n\\le x}}\\frac{z^{\\omega(n)}}{n},\n\\qquad\n\\mathcal F(z)=\\frac{1}{\\Gamma(1+z)}\n\\prod_{p\\ \\mathrm{prime}}\\left(1+\\frac{z}{p-1}\\right)\\left(1-\\frac1p\\right)^z.\n$$\nThe constant term in the first line of Sun’s equation (1.16) is\n$$\nc_3=\\lim_{x\\to+\\infty}\\left(V_3(x)-\\mathcal F(z)(\\log x)^z\\right).\n$$\nIs $c_3\\ne 0$?",
+      "title": "Is Sun’s constant for the third-order distinct prime factor sum nonzero?"
+    },
+    "zh": {
+      "contribution": "形式化给出三阶权重、截断加权和与欧拉乘积系数，并把提问写成实数截点趋于正无穷时余项拥有非零复数极限。",
+      "credit": "孙智伟证明了渐近展开，并试探性地提出小写三阶常数可能非零。布罗德赫斯特求得了按素因子重数加权的四阶和式主项系数的模。",
+      "motivation": "按不同素因子个数加权的三阶和式具有一个复数对数幂主项。孙智伟问减去这一主项后，余项是否留下一个非零常数。",
+      "statement": "令 $z=-e^{2\\pi i/3}=(1-i\\sqrt{3})/2$。对实数 $x\\ge 2$，定义\n$$\nV_3(x)=\\sum_{\\substack{n\\in\\mathbb Z_{>0}\\\\ n\\le x}}\\frac{z^{\\omega(n)}}{n},\n\\qquad\n\\mathcal F(z)=\\frac{1}{\\Gamma(1+z)}\n\\prod_{p\\ \\mathrm{prime}}\\left(1+\\frac{z}{p-1}\\right)\\left(1-\\frac1p\\right)^z.\n$$\n孙智伟式（1.16）第一行的常数项为\n$$\nc_3=\\lim_{x\\to+\\infty}\\left(V_3(x)-\\mathcal F(z)(\\log x)^z\\right).\n$$\n是否有 $c_3\\ne 0$？",
+      "title": "孙智伟三阶不同素因子加权和的常数项是否非零"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-030749-6BEB-SunDistinctPrimeFactorThirdOrderConstantIsNonzero",
+  "review_scope": {
+    "boundary_cases": "The sum starts with one and includes the integer floor of the real cutoff. The limit is taken on the eventual tail beginning at two.",
+    "correspondence": {
+      "conclusion": "The mathematical question is whether the remainder after subtracting the full leading term converges to a nonzero complex constant.",
+      "correspondence": "The natural floor implements the integer cutoff, principal powers on positive real bases implement the manuscript convention, and the filter limit implements convergence as the cutoff tends to positive infinity.",
+      "definitions": "The fixed complex weight is the negative of the specified third root of unity. Distinct prime divisors are counted in the unstarred finite sum, and an Euler product divided by a gamma value gives its logarithmic coefficient.",
+      "hypotheses": "The finite sum is defined for real cutoffs at least two. This eventual range guarantees positive logarithmic bases and agrees with the range needed by the stated asymptotic.",
+      "reviewer": "site-review-LuQXoVm60tLCpVnkhKZbhHmhsNjvgnp0VKaCYvX0mxw",
+      "scope": "This review covers the lowercase third-order assertion made by Sun. The starred third-order and both fourth-order constants are separate assertions in the same remark.",
+      "source_statement": "Sun’s first sentence in Remark One dot Three tentatively asserts nonvanishing for the lowercase third-order constant attached to the first line of his third-order expansion."
+    },
+    "dependencies": "The source correspondence uses the distinct-prime weight definition, Theorem One dot Two for the coefficient, and Theorem One dot Four for the existence and identification of the limit.",
+    "domains": "The cutoff is real, the finite summation runs over positive natural numbers, the product runs over prime natural numbers, and the witness is complex.",
+    "nonvacuity": "The first line of Sun’s expansion ensures that the prescribed remainder has a unique complex limit. The substantive assertion is that this limit differs from zero.",
+    "preparer": "site-publication-c03ded69ece80c711334fbe3cf00929d73feec6d",
+    "reviewer": "site-review-LuQXoVm60tLCpVnkhKZbhHmhsNjvgnp0VKaCYvX0mxw",
+    "source_sha256": "dc0b1643d9c12419d05b0dd0d424f5e3f5eb59bf78a91c95da6f087a2429f601",
+    "target_digest": "6f1c050fddc6724e97c419b5d64d309c77aca98fb418f036b070635ca3899aa1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Remark One dot Three on page six of the thirteenth arXiv version, first sentence. The constant is specified by the first line of Equation One dot Sixteen on page five.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun supplied the asymptotic expansion and tentatively proposed nonvanishing of its lowercase third-order constant. D. Broadhurst evaluated the modulus of the leading coefficient of the fourth-order sum that counts prime factors with multiplicity.",
+    "revision": "c03ded69ece80c711334fbe3cf00929d73feec6d",
+    "sha256": "dc0b1643d9c12419d05b0dd0d424f5e3f5eb59bf78a91c95da6f087a2429f601"
+  },
+  "source_digest": "dc0b1643d9c12419d05b0dd0d424f5e3f5eb59bf78a91c95da6f087a2429f601",
+  "sources": {
+    "README.md": {
+      "sha256": "dc0b1643d9c12419d05b0dd0d424f5e3f5eb59bf78a91c95da6f087a2429f601"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let z : ℂ := -Complex.exp (Complex.ofReal (2 * Real.pi / 3) * Complex.I)\n  let coefficient : ℂ :=\n    (∏' p : {p : ℕ // Nat.Prime p},\n      let q : ℂ := (p.val : ℂ)\n      (1 + z / (q - 1)) * Complex.cpow (1 - 1 / q) z) / Complex.Gamma (1 + z)\n  let remainder (x : ℝ) : ℂ :=\n    (∑ n ∈ Finset.Icc 1 (Nat.floor x), z ^ n.primeFactors.card / (n : ℂ)) -\n      coefficient * Complex.cpow (Complex.ofReal (Real.log x)) z\n  ∃ c3 : ℂ, Filter.Tendsto remainder Filter.atTop (nhds c3) ∧ c3 ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "6f1c050fddc6724e97c419b5d64d309c77aca98fb418f036b070635ca3899aa1"
+  },
+  "target_id": "proposition"
+}
