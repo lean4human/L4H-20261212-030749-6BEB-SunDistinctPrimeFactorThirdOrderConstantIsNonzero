@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Cutoffs at two are included in the source domain, and the atTop filter eventually lies entirely in that domain.",
+      "clause": "order-three-weight",
+      "conclusion": "The target uses exactly this complex value throughout the sum and the leading coefficient.",
+      "definitions": "The negative exponential of two pi over three times the imaginary unit equals one half minus the imaginary unit times half the square root of three.",
+      "dependencies": "The real pi constant, complex exponential and imaginary unit have their standard Mathlib meanings.",
+      "hypotheses": "The exponential is defined for the specified complex argument. The source restricts the real cutoff to at least two.",
+      "nonvacuity": "The fixed complex weight has modulus one and real part one half, so it is a well-defined admissible instance of the source expansion.",
+      "quantifiers": "The weight is a fixed complex number of order-three construction, and the cutoff is a real variable.",
+      "scope_and_credit": "The order-three weight is from Sun’s definition of the weighted number-theoretic functions and the first line of his third-order expansion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval includes the index one with empty prime-factor set and includes every integer endpoint at the cutoff.",
+      "clause": "distinct-prime-sum",
+      "conclusion": "The finite sum gives the unstarred third-order function in the first line of the stated expansion.",
+      "definitions": "The cardinality of the natural prime-factor finset counts distinct prime divisors, and the resulting natural power is divided by the index in the complex field.",
+      "dependencies": "The target relies on the natural floor, the closed finite interval and the natural prime-factor finset in Mathlib.",
+      "hypotheses": "For a cutoff at least two, its natural floor gives precisely the largest natural number allowed by the original inequality.",
+      "nonvacuity": "For every cutoff in the source range, the finite interval contains at least one and two and all its denominators are positive.",
+      "quantifiers": "At each real cutoff in the source range the indices run over all positive integers at most that cutoff.",
+      "scope_and_credit": "Sun defines the weight by distinct prime divisors in equation one dot two and uses it in the unstarred sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the prime two the denominator prime minus one equals one and the power base equals one half.",
+      "clause": "euler-coefficient",
+      "conclusion": "The coefficient in the target is the Euler-product value multiplying the complex logarithmic power in Sun’s first expansion.",
+      "definitions": "Each factor is the product of one plus the weight divided by the prime minus one and the positive-base power of one minus the reciprocal prime. The product is divided by the gamma value.",
+      "dependencies": "Mathlib supplies the topological product, principal complex power and gamma function for the displayed coefficient.",
+      "hypotheses": "Each prime is at least two, so the prime denominators are nonzero and the base of the complex power is positive.",
+      "nonvacuity": "The local factors differ from one by terms of order the inverse square of the prime, and the gamma value is finite and nonzero at the given argument.",
+      "quantifiers": "A single complex coefficient is used for the fixed weight. The product is indexed by all natural primes.",
+      "scope_and_credit": "The unstarred coefficient is Sun’s Euler product in Theorem One dot Two. Broadhurst’s evaluation concerns the fourth-order starred leading coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cutoff at two has a positive natural logarithm, and the atTop limit uses the positive-base convention throughout its eventual tail.",
+      "clause": "positive-base-powers",
+      "conclusion": "The second term subtracted in the remainder is the Euler-product coefficient times the stated complex power of the natural logarithm.",
+      "definitions": "For a positive real base the principal complex logarithm equals the real natural logarithm. The complex power therefore implements the exponential convention in the manuscript.",
+      "dependencies": "Real.log and Complex.cpow express the natural logarithm of the cutoff and the complex power of its real value.",
+      "hypotheses": "The real natural logarithm of the cutoff is positive on the whole stated domain starting at two.",
+      "nonvacuity": "The coefficient and the positive logarithmic base are both fixed by the original definitions for each cutoff on this tail.",
+      "quantifiers": "The convention for exponentiation applies to every positive real base used in the leading term and the Euler factors.",
+      "scope_and_credit": "The power convention gives the value of the leading term appearing in the first line of Sun’s equation One dot Sixteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The limit is unchanged on restricting to real cutoffs at least two because that condition holds eventually at positive infinity.",
+      "clause": "lowercase-constant-limit",
+      "conclusion": "The requested lowercase constant is the unique complex limit of this remainder in the stated expansion.",
+      "definitions": "The remainder is the unstarred sum minus the full leading term, and convergence is to the neighborhood filter of the constant.",
+      "dependencies": "The correspondence uses the source asymptotic and the real atTop and complex neighborhood filters in the target.",
+      "hypotheses": "Sun’s explicit logarithmic error bound tends to zero after subtraction of the leading term and supplies the limit in the manuscript.",
+      "nonvacuity": "The asymptotic expansion guarantees a complex limit, and uniqueness of limits in the complex plane determines that value.",
+      "quantifiers": "The target quantifies over a complex constant and takes the limit along real cutoffs tending to positive infinity.",
+      "scope_and_credit": "Sun specifies the constant in the first line of equation One dot Sixteen and identifies it with his unstarred constant in the proof of Theorem One dot Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero limit excludes any nonzero witness by uniqueness of the complex limit, which makes the sign of the comparison decisive.",
+      "clause": "nonzero-claim",
+      "conclusion": "Existence of a nonzero limit expresses the affirmative direction of Sun’s tentative lowercase third-order claim.",
+      "definitions": "The target writes nonvanishing as inequality with zero in the complex field for the limit of the fully specified remainder.",
+      "dependencies": "The equivalence uses uniqueness of limits and the convergence consequence of the error term in the first line of equation One dot Sixteen.",
+      "hypotheses": "The defining asymptotic supplies the limit independently of its value, so the remaining question is whether the value is nonzero.",
+      "nonvacuity": "The source specifies an actual unique limit. A witness must therefore be the particular constant selected by the asymptotic expansion.",
+      "quantifiers": "There is one existentially bound complex number, and both convergence and nonvanishing are assertions about that same number.",
+      "scope_and_credit": "The first sentence of Remark One dot Three attributes this tentative claim to Zhi-Wei Sun. Each adjacent claim concerns its own constant.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "56ec3a21d2c6de2f530393b3dd286b39889b7bc60ea0390ea4b85a63f0388212",
+  "repository": "lean4human/L4H-20261212-030749-6BEB-SunDistinctPrimeFactorThirdOrderConstantIsNonzero",
+  "reviewer_operation": "site-review-LuQXoVm60tLCpVnkhKZbhHmhsNjvgnp0VKaCYvX0mxw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript records the lowercase third-order assertion from the first sentence of Sun’s Remark One dot Three. The definition of the unstarred weight, the Euler product in Theorem One dot Two, and the first line of equation One dot Sixteen jointly specify the complete requested constant. The formalization retains the same fixed weight, inclusive integer cutoff, complex power convention, leading coefficient and direction of the question. The logarithmic error bound guarantees a unique limit, so the existential nonzero limit states the entire claim. The neighboring statements refer to individually defined constants.",
+  "source_digest": "dc0b1643d9c12419d05b0dd0d424f5e3f5eb59bf78a91c95da6f087a2429f601",
+  "target_id": "proposition"
+}
