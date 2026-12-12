@@ -24,6 +24,30 @@
           "value": "本题问按不同素因子个数加权的三阶和式减去主项后，剩余项是否趋于非零常数。"
         }
       },
+      "review": {
+        "boundary_cases": "The sum starts with one and includes the integer floor of the real cutoff. The limit is taken on the eventual tail beginning at two.",
+        "correspondence": {
+          "conclusion": "The mathematical question is whether the remainder after subtracting the full leading term converges to a nonzero complex constant.",
+          "correspondence": "The natural floor implements the integer cutoff, principal powers on positive real bases implement the manuscript convention, and the filter limit implements convergence as the cutoff tends to positive infinity.",
+          "definitions": "The fixed complex weight is the negative of the specified third root of unity. Distinct prime divisors are counted in the unstarred finite sum, and an Euler product divided by a gamma value gives its logarithmic coefficient.",
+          "hypotheses": "The finite sum is defined for real cutoffs at least two. This eventual range guarantees positive logarithmic bases and agrees with the range needed by the stated asymptotic.",
+          "reviewer": "site-review-LuQXoVm60tLCpVnkhKZbhHmhsNjvgnp0VKaCYvX0mxw",
+          "scope": "This review covers the lowercase third-order assertion made by Sun. The starred third-order and both fourth-order constants are separate assertions in the same remark.",
+          "source_statement": "Sun’s first sentence in Remark One dot Three tentatively asserts nonvanishing for the lowercase third-order constant attached to the first line of his third-order expansion."
+        },
+        "dependencies": "The source correspondence uses the distinct-prime weight definition, Theorem One dot Two for the coefficient, and Theorem One dot Four for the existence and identification of the limit.",
+        "domains": "The cutoff is real, the finite summation runs over positive natural numbers, the product runs over prime natural numbers, and the witness is complex.",
+        "evidence": {
+          "audit_sha256": "58b68ee3d304a2de39ecd6f6a5db0f9561a72a8efda7ecb17cb459ce1340c106",
+          "owner_pull_request": 1,
+          "proposal_sha256": "56ec3a21d2c6de2f530393b3dd286b39889b7bc60ea0390ea4b85a63f0388212"
+        },
+        "nonvacuity": "The first line of Sun’s expansion ensures that the prescribed remainder has a unique complex limit. The substantive assertion is that this limit differs from zero.",
+        "preparer": "site-publication-c03ded69ece80c711334fbe3cf00929d73feec6d",
+        "reviewer": "site-review-LuQXoVm60tLCpVnkhKZbhHmhsNjvgnp0VKaCYvX0mxw",
+        "source_sha256": "dc0b1643d9c12419d05b0dd0d424f5e3f5eb59bf78a91c95da6f087a2429f601",
+        "target_digest": "6f1c050fddc6724e97c419b5d64d309c77aca98fb418f036b070635ca3899aa1"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "c03ded69ece80c711334fbe3cf00929d73feec6d",
         "sha256": "dc0b1643d9c12419d05b0dd0d424f5e3f5eb59bf78a91c95da6f087a2429f601"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6f1c050fddc6724e97c419b5d64d309c77aca98fb418f036b070635ca3899aa1"
     }
   }
